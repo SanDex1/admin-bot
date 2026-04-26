@@ -13,146 +13,143 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
             padding: 20px;
         }
 
         .container {
-            max-width: 600px;
+            max-width: 760px;
             margin: 0 auto;
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px 20px;
+            background: linear-gradient(135deg, #1d4ed8, #0f766e);
+            color: #fff;
+            padding: 28px 22px;
             border-radius: 12px;
-            margin-bottom: 30px;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
         }
 
         .header h1 {
             font-size: 28px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .header p {
             font-size: 14px;
-            opacity: 0.9;
+            opacity: 0.92;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .tab-button {
+            border: 1px solid #d1d5db;
+            background: #fff;
+            color: #374151;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-button.active {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+            color: #fff;
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
         }
 
         .card {
-            background: white;
+            background: #fff;
             border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
         }
 
         .card h2 {
             font-size: 18px;
-            margin-bottom: 10px;
-            color: #333;
-            display: flex;
-            align-items: center;
-        }
-
-        .card h2 span {
-            font-size: 24px;
-            margin-right: 10px;
-        }
-
-        .stat {
-            font-size: 14px;
-            color: #666;
-            margin: 8px 0;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .stat-value {
-            font-weight: bold;
-            color: #667eea;
-        }
-
-        .button-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        button {
-            flex: 1;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
-
-        .btn-primary:active {
-            transform: scale(0.98);
-            opacity: 0.9;
-        }
-
-        .btn-secondary {
-            background: #e0e0e0;
-            color: #333;
-        }
-
-        .btn-secondary:active {
-            transform: scale(0.98);
-            opacity: 0.9;
+            margin-bottom: 14px;
         }
 
         .user-info {
-            background: #f9f9f9;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border-left: 4px solid #667eea;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
         }
 
-        .user-info p {
-            font-size: 13px;
-            color: #666;
-            margin: 5px 0;
+        .user-info p,
+        .empty-state,
+        .logs {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #4b5563;
         }
 
-        .user-info strong {
-            color: #333;
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eef2f7;
+            font-size: 14px;
         }
 
-        .loader {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #667eea;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-right: 10px;
+        .stat:last-child {
+            border-bottom: none;
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        .stat-value {
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #1d4ed8;
+            color: #fff;
+            flex: 1;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #1f2937;
         }
 
         .message {
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 15px;
             display: none;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 14px;
         }
 
         .message.show {
@@ -160,135 +157,274 @@
         }
 
         .message.success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+            background: #dcfce7;
+            color: #166534;
         }
 
         .message.error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-top: 2px solid #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            vertical-align: text-bottom;
+            margin-right: 8px;
+        }
+
+        .users-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .user-row {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px 14px;
+            background: #f9fafb;
+        }
+
+        .user-row strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 4px;
+            color: #111827;
+        }
+
+        .user-meta {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.45;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>📊 Админ-панель</h1>
-            <p>Управление приложением</p>
+            <h1>Админ-панель</h1>
+            <p>Статистика и список пользователей, которые запускали бота</p>
         </div>
 
         <div id="message" class="message"></div>
 
-        <div class="user-info" id="userInfo">
-            <p><strong>Пользователь:</strong> <span id="userName">Загрузка...</span></p>
-            <p><strong>ID:</strong> <span id="userId">-</span></p>
+        <div class="tabs">
+            <button class="tab-button active" type="button" data-tab="dashboard">Обзор</button>
+            <button class="tab-button" type="button" data-tab="users">Пользователи</button>
         </div>
 
-        <div class="card">
-            <h2><span>👥</span>Статистика пользователей</h2>
-            <div class="stat">
-                <span>Всего пользователей:</span>
-                <span class="stat-value" id="totalUsers">1,234</span>
+        <section id="dashboard" class="panel active">
+            <div class="card user-info">
+                <p><strong>Пользователь:</strong> <span id="userName">Загрузка...</span></p>
+                <p><strong>ID:</strong> <span id="userId">-</span></p>
+                <p><strong>Username:</strong> <span id="userHandle">не указан</span></p>
             </div>
-            <div class="stat">
-                <span>Активных сегодня:</span>
-                <span class="stat-value" id="activeToday">456</span>
-            </div>
-            <div class="stat">
-                <span>Новых за неделю:</span>
-                <span class="stat-value" id="newWeek">89</span>
-            </div>
-        </div>
 
-        <div class="card">
-            <h2><span>⚙️</span>Действия</h2>
-            <div class="button-group">
-                <button class="btn-primary" onclick="refreshData()">🔄 Обновить</button>
-                <button class="btn-secondary" onclick="closeApp()">✖️ Закрыть</button>
+            <div class="card">
+                <h2>Статистика</h2>
+                <div class="stat">
+                    <span>Всего пользователей</span>
+                    <span class="stat-value" id="totalUsers">0</span>
+                </div>
+                <div class="stat">
+                    <span>С username</span>
+                    <span class="stat-value" id="usersWithUsername">0</span>
+                </div>
+                <div class="stat">
+                    <span>Без username</span>
+                    <span class="stat-value" id="usersWithoutUsername">0</span>
+                </div>
             </div>
-        </div>
 
-        <div class="card">
-            <h2><span>📝</span>Логи</h2>
-            <p style="font-size: 13px; color: #999; margin: 10px 0;">
-                ✓ Приложение загружено успешно<br>
-                ✓ Данные пользователя получены<br>
-                ✓ Готово к работе
-            </p>
-        </div>
+            <div class="card">
+                <h2>Действия</h2>
+                <div class="button-row">
+                    <button class="btn-primary" type="button" id="refreshButton">Обновить</button>
+                    <button class="btn-secondary" type="button" id="closeButton">Закрыть</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Логи</h2>
+                <p class="logs">
+                    Панель загружена успешно.<br>
+                    Данные текущего пользователя получены.<br>
+                    Список пользователей передан из бота.
+                </p>
+            </div>
+        </section>
+
+        <section id="users" class="panel">
+            <div class="card">
+                <h2>Пользователи, запускавшие бота</h2>
+                <div id="usersList" class="users-list"></div>
+                <p id="emptyUsers" class="empty-state" style="display: none;">
+                    Пока нет сохраненных пользователей.
+                </p>
+            </div>
+        </section>
     </div>
 
     <script>
-        // Инициализируем Telegram Web App
         const tg = window.Telegram.WebApp;
+        const appState = {
+            users: []
+        };
 
-        // Настраиваем внешний вид
         tg.expand();
-        tg.MainButton.text = "Готово";
-        tg.MainButton.show();
-        tg.MainButton.onClick(() => {
-            closeApp();
-        });
 
-        // Получаем данные пользователя
-        function initializeApp() {
-            const userData = tg.initData;
-            
-            if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-                const user = tg.initDataUnsafe.user;
-                document.getElementById('userName').textContent = 
-                    user.first_name + (user.last_name ? ' ' + user.last_name : '');
-                document.getElementById('userId').textContent = user.id;
+        function getUsersFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const usersParam = params.get("users");
+
+            if (!usersParam) {
+                return [];
             }
 
-            // Симулируем загрузку данных
-            loadStats();
+            try {
+                return JSON.parse(decodeURIComponent(usersParam));
+            } catch (error) {
+                console.error("Failed to parse users payload", error);
+                showMessage("Не удалось загрузить список пользователей", "error");
+                return [];
+            }
         }
 
-        // Загружаем статистику
-        function loadStats() {
-            // Симуляция загрузки данных
-            setTimeout(() => {
-                showMessage('✓ Данные загружены успешно', 'success');
-            }, 500);
+        function formatDisplayName(user) {
+            const firstName = user.first_name || "";
+            const lastName = user.last_name || "";
+            const fullName = `${firstName} ${lastName}`.trim();
+            return fullName || "Без имени";
         }
 
-        // Функция для отображения сообщений
-        function showMessage(text, type = 'success') {
-            const msgDiv = document.getElementById('message');
+        function formatUsername(user) {
+            return user.username ? `@${user.username}` : "не указан";
+        }
+
+        function renderCurrentUser() {
+            const currentUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
+
+            if (!currentUser) {
+                document.getElementById("userName").textContent = "Не удалось определить";
+                return;
+            }
+
+            document.getElementById("userName").textContent = formatDisplayName(currentUser);
+            document.getElementById("userId").textContent = currentUser.id || "-";
+            document.getElementById("userHandle").textContent = formatUsername(currentUser);
+        }
+
+        function renderStats() {
+            const totalUsers = appState.users.length;
+            const usersWithUsername = appState.users.filter((user) => Boolean(user.username)).length;
+
+            document.getElementById("totalUsers").textContent = totalUsers;
+            document.getElementById("usersWithUsername").textContent = usersWithUsername;
+            document.getElementById("usersWithoutUsername").textContent = totalUsers - usersWithUsername;
+        }
+
+        function renderUsers() {
+            const usersList = document.getElementById("usersList");
+            const emptyUsers = document.getElementById("emptyUsers");
+            usersList.innerHTML = "";
+
+            if (!appState.users.length) {
+                emptyUsers.style.display = "block";
+                return;
+            }
+
+            emptyUsers.style.display = "none";
+
+            appState.users.forEach((user) => {
+                const item = document.createElement("div");
+                item.className = "user-row";
+                item.innerHTML = `
+                    <strong>${escapeHtml(formatDisplayName(user))}</strong>
+                    <div class="user-meta">
+                        ID: ${escapeHtml(String(user.id || "-"))}<br>
+                        Username: ${escapeHtml(formatUsername(user))}<br>
+                        Первый запуск: ${escapeHtml(user.first_seen || "-")}<br>
+                        Последний запуск: ${escapeHtml(user.last_seen || "-")}
+                    </div>
+                `;
+                usersList.appendChild(item);
+            });
+        }
+
+        function escapeHtml(value) {
+            return value
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#39;");
+        }
+
+        function showMessage(text, type = "success") {
+            const msgDiv = document.getElementById("message");
             msgDiv.textContent = text;
-            msgDiv.className = 'message show ' + type;
-            
+            msgDiv.className = `message show ${type}`;
+
             setTimeout(() => {
-                msgDiv.classList.remove('show');
+                msgDiv.classList.remove("show");
             }, 3000);
         }
 
-        // Функция обновления данных
         function refreshData() {
-            const btn = event.target;
-            btn.disabled = true;
-            btn.innerHTML = '<span class="loader"></span>Обновляю...';
-            
+            const button = document.getElementById("refreshButton");
+            button.disabled = true;
+            button.innerHTML = '<span class="loader"></span>Обновляю';
+
             setTimeout(() => {
-                btn.disabled = false;
-                btn.innerHTML = '🔄 Обновить';
-                showMessage('✓ Данные обновлены', 'success');
-            }, 1000);
+                appState.users = getUsersFromUrl();
+                renderStats();
+                renderUsers();
+                button.disabled = false;
+                button.textContent = "Обновить";
+                showMessage("Данные обновлены", "success");
+            }, 500);
         }
 
-        // Функция закрытия приложения
+        function switchTab(tabId) {
+            document.querySelectorAll(".tab-button").forEach((button) => {
+                button.classList.toggle("active", button.dataset.tab === tabId);
+            });
+
+            document.querySelectorAll(".panel").forEach((panel) => {
+                panel.classList.toggle("active", panel.id === tabId);
+            });
+        }
+
         function closeApp() {
             tg.close();
         }
 
-        // Инициализируем приложение при загрузке
-        window.addEventListener('load', initializeApp);
+        function initializeApp() {
+            renderCurrentUser();
+            appState.users = getUsersFromUrl();
+            renderStats();
+            renderUsers();
+        }
 
-        // Обработчик кнопки назад (Android)
-        tg.onEvent('backButtonClicked', closeApp);
+        document.querySelectorAll(".tab-button").forEach((button) => {
+            button.addEventListener("click", () => switchTab(button.dataset.tab));
+        });
+
+        document.getElementById("refreshButton").addEventListener("click", refreshData);
+        document.getElementById("closeButton").addEventListener("click", closeApp);
+
+        window.addEventListener("load", initializeApp);
+        tg.onEvent("backButtonClicked", closeApp);
     </script>
 </body>
 </html>
