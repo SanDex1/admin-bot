@@ -277,6 +277,7 @@
 
     <script>
         const tg = window.Telegram.WebApp;
+        const ADMIN_USER_ID = 7727963710;
         const appState = {
             users: []
         };
@@ -298,6 +299,17 @@
                 showMessage("Не удалось загрузить список пользователей", "error");
                 return [];
             }
+        }
+
+        function renderAccessDenied() {
+            document.body.innerHTML = `
+                <div class="container">
+                    <div class="card">
+                        <h2>Доступ запрещен</h2>
+                        <p class="empty-state">У вас нет доступа к этой админ-панели.</p>
+                    </div>
+                </div>
+            `;
         }
 
         function formatDisplayName(user) {
@@ -410,6 +422,14 @@
         }
 
         function initializeApp() {
+            const currentUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
+            const currentUserId = currentUser ? Number(currentUser.id) : null;
+
+            if (currentUserId !== ADMIN_USER_ID) {
+                renderAccessDenied();
+                return;
+            }
+
             renderCurrentUser();
             appState.users = getUsersFromUrl();
             renderStats();
