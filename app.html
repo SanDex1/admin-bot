@@ -45,7 +45,7 @@
 
         .tabs {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 10px;
             margin-bottom: 16px;
         }
@@ -144,6 +144,14 @@
             color: #1f2937;
         }
 
+        .btn-dialog {
+            background: #0f766e;
+            color: #fff;
+            margin-top: 10px;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
         .message {
             display: none;
             margin-bottom: 14px;
@@ -203,9 +211,55 @@
             line-height: 1.45;
         }
 
+        .dialog-header {
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        .dialog-list {
+            display: grid;
+            gap: 10px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .dialog-item {
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+            line-height: 1.4;
+            border: 1px solid transparent;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .dialog-item.in {
+            background: #eef2ff;
+            border-color: #c7d2fe;
+        }
+
+        .dialog-item.out {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+
+        .dialog-meta {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 640px) {
+            .tabs {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -213,7 +267,7 @@
     <div class="container">
         <div class="header">
             <h1>Админ-панель</h1>
-            <p>Статистика и список пользователей, которые запускали бота</p>
+            <p>Статистика, список пользователей и история сообщений с ботом</p>
         </div>
 
         <div id="message" class="message"></div>
@@ -221,6 +275,7 @@
         <div class="tabs">
             <button class="tab-button active" type="button" data-tab="dashboard">Обзор</button>
             <button class="tab-button" type="button" data-tab="users">Пользователи</button>
+            <button class="tab-button" type="button" data-tab="dialogs">Диалоги</button>
         </div>
 
         <section id="dashboard" class="panel active">
@@ -235,6 +290,10 @@
                 <div class="stat">
                     <span>Всего пользователей</span>
                     <span class="stat-value" id="totalUsers">0</span>
+                </div>
+                <div class="stat">
+                    <span>Сообщений в логе</span>
+                    <span class="stat-value" id="totalMessages">0</span>
                 </div>
                 <div class="stat">
                     <span>С username</span>
@@ -259,7 +318,7 @@
                 <p class="logs">
                     Панель загружена успешно.<br>
                     Данные текущего пользователя получены.<br>
-                    Список пользователей передан из бота.
+                    Список пользователей и история сообщений переданы из бота.
                 </p>
             </div>
         </section>
@@ -273,13 +332,23 @@
                 </p>
             </div>
         </section>
+
+        <section id="dialogs" class="panel">
+            <div class="card">
+                <h2>История сообщений</h2>
+                <p id="dialogHeader" class="dialog-header">Выберите пользователя во вкладке "Пользователи".</p>
+                <div id="dialogList" class="dialog-list"></div>
+            </div>
+        </section>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
         const ADMIN_USER_ID = 7727963710;
         const appState = {
-            users: []
+            users: [],
+            messages: [],
+            selectedUserId: null
         };
 
         tg.expand();
@@ -297,6 +366,24 @@
             } catch (error) {
                 console.error("Failed to parse users payload", error);
                 showMessage("Не удалось загрузить список пользователей", "error");
+                return [];
+            }
+        }
+
+        function getMessagesFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const messagesParam = params.get("messages");
+
+            if (!messagesParam) {
+                return [];
+            }
+
+            try {
+                const data = JSON.parse(decodeURIComponent(messagesParam));
+                return Array.isArray(data) ? data : [];
+            } catch (error) {
+                console.error("Failed to parse messages payload", error);
+                showMessage("Не удалось загрузить историю сообщений", "error");
                 return [];
             }
         }
@@ -341,8 +428,15 @@
             const usersWithUsername = appState.users.filter((user) => Boolean(user.username)).length;
 
             document.getElementById("totalUsers").textContent = totalUsers;
+            document.getElementById("totalMessages").textContent = appState.messages.length;
             document.getElementById("usersWithUsername").textContent = usersWithUsername;
             document.getElementById("usersWithoutUsername").textContent = totalUsers - usersWithUsername;
+        }
+
+        function openDialogForUser(userId) {
+            appState.selectedUserId = Number(userId);
+            switchTab("dialogs");
+            renderDialog();
         }
 
         function renderUsers() {
@@ -368,13 +462,59 @@
                         Первый запуск: ${escapeHtml(user.first_seen || "-")}<br>
                         Последний запуск: ${escapeHtml(user.last_seen || "-")}
                     </div>
+                    <button type="button" class="btn-dialog">Открыть диалог</button>
                 `;
+
+                const openDialogButton = item.querySelector(".btn-dialog");
+                openDialogButton.addEventListener("click", () => openDialogForUser(user.id));
                 usersList.appendChild(item);
             });
         }
 
+        function renderDialog() {
+            const dialogHeader = document.getElementById("dialogHeader");
+            const dialogList = document.getElementById("dialogList");
+            dialogList.innerHTML = "";
+
+            if (!appState.selectedUserId) {
+                dialogHeader.textContent = "Выберите пользователя во вкладке \"Пользователи\".";
+                return;
+            }
+
+            const user = appState.users.find((item) => Number(item.id) === appState.selectedUserId);
+            const userName = user ? formatDisplayName(user) : `ID ${appState.selectedUserId}`;
+            dialogHeader.textContent = `Диалог с пользователем: ${userName} (${appState.selectedUserId})`;
+
+            const dialogMessages = appState.messages.filter(
+                (message) => Number(message.user_id) === appState.selectedUserId
+            );
+
+            if (!dialogMessages.length) {
+                const empty = document.createElement("p");
+                empty.className = "empty-state";
+                empty.textContent = "Для этого пользователя сообщений пока нет.";
+                dialogList.appendChild(empty);
+                return;
+            }
+
+            dialogMessages.forEach((message) => {
+                const item = document.createElement("div");
+                const direction = message.direction === "out" ? "out" : "in";
+                const roleLabel = direction === "in" ? "Пользователь -> Бот" : "Бот -> Пользователь";
+
+                item.className = `dialog-item ${direction}`;
+                item.innerHTML = `
+                    <div class="dialog-meta">
+                        ${escapeHtml(roleLabel)} | ${escapeHtml(message.timestamp || "-")} | ${escapeHtml(message.message_type || "text")}
+                    </div>
+                    <div>${escapeHtml(message.text || "")}</div>
+                `;
+                dialogList.appendChild(item);
+            });
+        }
+
         function escapeHtml(value) {
-            return value
+            return String(value ?? "")
                 .replaceAll("&", "&amp;")
                 .replaceAll("<", "&lt;")
                 .replaceAll(">", "&gt;")
@@ -399,8 +539,10 @@
 
             setTimeout(() => {
                 appState.users = getUsersFromUrl();
+                appState.messages = getMessagesFromUrl();
                 renderStats();
                 renderUsers();
+                renderDialog();
                 button.disabled = false;
                 button.textContent = "Обновить";
                 showMessage("Данные обновлены", "success");
@@ -432,8 +574,10 @@
 
             renderCurrentUser();
             appState.users = getUsersFromUrl();
+            appState.messages = getMessagesFromUrl();
             renderStats();
             renderUsers();
+            renderDialog();
         }
 
         document.querySelectorAll(".tab-button").forEach((button) => {
